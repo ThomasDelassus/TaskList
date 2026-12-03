@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: '/api',
+  apiUrl: 'https://tasklist-production-6b504609.up.railway.app/api',
 };
