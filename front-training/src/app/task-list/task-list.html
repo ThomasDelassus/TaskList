@@ -1,0 +1,21 @@
+<app-task-form (added)="add($event)" />
+
+@if (error()) {
+<p class="error" role="alert">
+    {{ error() }}
+    <button type="button" (click)="load()">Réessayer</button>
+</p>
+}
+
+@if (loading()) {
+<p>Chargement…</p>
+} @else {
+<ul>
+    @for (task of tasks(); track task.id) {
+    <li app-task-item [task]="task" (toggled)="toggle(task)" (removed)="remove(task)"></li>
+    } @empty {
+    <li class="empty">Aucune tâche pour le moment.</li>
+    }
+</ul>
+<p class="count">{{ remaining() }} tâche(s) restante(s)</p>
+}

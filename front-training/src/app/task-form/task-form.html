@@ -1,0 +1,4 @@
+<form (submit)="onSubmit($event)">
+    <input [formControl]="title" placeholder="Nouvelle tâche" aria-label="Titre de la nouvelle tâche" />
+    <button type="submit" [disabled]="title.invalid">Ajouter</button>
+</form>

@@ -1,0 +1,5 @@
+<label>
+    <input type="checkbox" [checked]="task().done" (change)="toggled.emit()" />
+    <span [class.done]="task().done">{{ task().title }}</span>
+</label>
+<button type="button" (click)="removed.emit()">Supprimer</button>
